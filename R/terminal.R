@@ -1,25 +1,34 @@
-#' Send command to new terminal
+#' Send command to new, or existing terminal
 #'
 #' @param command Send command to terminal
-#' @param terminal_id Optional terminal_id to send command to, if NULL a new terminal will be created
-#' @param caption Optional terminal caption
+#' @param caption Caption
 #'
 #' @export
 #'
 #' @examples
 #' \dontrun{
-#' terminal("echo 'Hello World'")
+#' terminal(command="echo 'Hello World'",caption="new_terminal")
 #' }
-terminal = function(command, terminal_id = NULL, caption = NULL) {
+terminal = function(command, caption) {
 
-  # Create a new terminal only if none was supplied
-  if (is.null(terminal_id)) {
-    if (is.null(caption)) {
-      terminal_id = rstudioapi::terminalCreate()
-    } else {
-      terminal_id = rstudioapi::terminalCreate(caption = caption)
-    }
+  # List all terminals
+  terminal_list = rstudioapi::terminalList()
+
+  terminal_df = dplyr::bind_rows(lapply(terminal_list, function(x) {
+    rstudioapi::terminalContext(x)
+  }))
+
+  rownames(terminal_df) = NULL
+
+  # Find terminal_id for caption, if it exists, otherwise create new terminal
+  if ( nrow(terminal_df) == 0 ) {
+    terminal_id = NULL
+  } else {
+    terminal_id = terminal_df$handle[terminal_df$caption == caption]
+    terminal_id = if (length(terminal_id) == 0) NULL else terminal_id[1]
   }
+
+  if (is.null(terminal_id)) terminal_id = rstudioapi::terminalCreate(caption = caption)
 
   # Ensure command is executed
   command = paste0(command, "\r")
@@ -30,6 +39,10 @@ terminal = function(command, terminal_id = NULL, caption = NULL) {
   # Activate terminal
   rstudioapi::terminalActivate(terminal_id)
 
-  # Always return terminal id used
-  return(terminal_id)
 }
+
+# terminal(command="echo 'Hello World'",caption="second_terminal")
+
+
+
+

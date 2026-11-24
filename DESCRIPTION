@@ -1,7 +1,7 @@
 Package: rstudiotools
 Type: Package
 Title: RStudio Addins and other functions which deal with rstudioapi Package
-Version: 2026.07.16
+Version: 2026.11.24
 Authors@R: c(
     person("Eduardo", "Jacob", , "eduardo.jorge.jacob@hotmail.com", role = c("aut", "cre"),
            comment = c(ORCID = "0009-0009-2103-852X"))
@@ -11,6 +11,7 @@ License: MIT + file LICENSE
 Imports:
   benchmarkme,
   cli,
+  dplyr,
   grid,
   htmltools,
   jpeg,
@@ -23,6 +24,6 @@ Imports:
   utils
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 8.0.0
 URL: https://github.com/EduardoJacob/rstudiotools
 BugReports: https://github.com/EduardoJacob/rstudiotools/issues
+Config/roxygen2/version: 8.1.1

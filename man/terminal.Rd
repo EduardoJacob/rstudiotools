@@ -2,22 +2,20 @@
 % Please edit documentation in R/terminal.R
 \name{terminal}
 \alias{terminal}
-\title{Send command to new terminal}
+\title{Send command to new, or existing terminal}
 \usage{
-terminal(command, terminal_id = NULL, caption = NULL)
+terminal(command, caption)
 }
 \arguments{
 \item{command}{Send command to terminal}
 
-\item{terminal_id}{Optional terminal_id to send command to, if NULL a new terminal will be created}
-
-\item{caption}{Optional terminal caption}
+\item{caption}{Caption}
 }
 \description{
-Send command to new terminal
+Send command to new, or existing terminal
 }
 \examples{
 \dontrun{
-terminal("echo 'Hello World'")
+terminal(command="echo 'Hello World'",caption="new_terminal")
 }
 }
