@@ -10,6 +10,7 @@
 #' terminal(command="echo 'Hello World'",caption="new_terminal")
 #' }
 terminal = function(command, caption) {
+  # rstudiotools::terminal(command="./powershell/LMstudioStart.ps1",caption="LMstudio")
 
   # List all terminals
   terminal_list = rstudioapi::terminalList()
@@ -28,7 +29,13 @@ terminal = function(command, caption) {
     terminal_id = if (length(terminal_id) == 0) NULL else terminal_id[1]
   }
 
-  if (is.null(terminal_id)) terminal_id = rstudioapi::terminalCreate(caption = caption)
+  if ( is.null(terminal_id) ) {
+    terminal_id = rstudioapi::terminalCreate(caption = caption)
+  } else {
+    # Terminal may exist, but may not be Running
+    terminal_running = terminal_df$running[terminal_df$caption == caption]
+    if ( !terminal_running ) rstudioapi::terminalActivate(id=terminal_id)
+  }
 
   # Ensure command is executed
   command = paste0(command, "\r")
