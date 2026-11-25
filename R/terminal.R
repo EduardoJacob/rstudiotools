@@ -13,15 +13,13 @@
 terminal = function(command, caption, verbose=FALSE) {
   # rstudiotools::terminal(command="./powershell/LMstudioStart.ps1",caption="LMstudio")
 
-  # List all terminals
+  # List all terminals BEFORE
   terminal_list = rstudioapi::terminalList()
-
   terminal_df = dplyr::bind_rows(lapply(terminal_list, function(x) {
     rstudioapi::terminalContext(x)
   }))
 
-  rownames(terminal_df) = NULL
-
+  if ( verbose ) print("Terminal Status before:")
   if ( verbose && nrow(terminal_df) > 0 ) {
     terminals = subset(terminal_df,select=c("handle","caption","running","busy"))
     print(as.data.frame(terminals))
@@ -52,9 +50,23 @@ terminal = function(command, caption, verbose=FALSE) {
   # Activate terminal
   rstudioapi::terminalActivate(terminal_id)
 
+  if ( verbose ) {
+    terminal_list = rstudioapi::terminalList()
+    terminal_df = dplyr::bind_rows(lapply(terminal_list, function(x) {
+      rstudioapi::terminalContext(x)
+    }))
+
+    print("Terminal Status after:")
+    if ( nrow(terminal_df) > 0 ) {
+      terminals = subset(terminal_df,select=c("handle","caption","running","busy"))
+      print(as.data.frame(terminals))
+    }
+  }
+
+
 }
 
-# terminal(command="echo 'Hello World'",caption="second_terminal")
+# terminal(command="echo 'Hello World'",caption="second_terminal",verbose=T)
 
 
 
