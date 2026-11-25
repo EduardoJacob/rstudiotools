@@ -4,12 +4,14 @@
 \alias{terminal}
 \title{Send command to new, or existing terminal}
 \usage{
-terminal(command, caption)
+terminal(command, caption, verbose = FALSE)
 }
 \arguments{
 \item{command}{Send command to terminal}
 
 \item{caption}{Caption}
+
+\item{verbose}{Optional: display existing terminals}
 }
 \description{
 Send command to new, or existing terminal

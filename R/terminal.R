@@ -2,6 +2,7 @@
 #'
 #' @param command Send command to terminal
 #' @param caption Caption
+#' @param verbose Optional: display existing terminals
 #'
 #' @export
 #'
@@ -9,7 +10,7 @@
 #' \dontrun{
 #' terminal(command="echo 'Hello World'",caption="new_terminal")
 #' }
-terminal = function(command, caption) {
+terminal = function(command, caption, verbose=FALSE) {
   # rstudiotools::terminal(command="./powershell/LMstudioStart.ps1",caption="LMstudio")
 
   # List all terminals
@@ -20,6 +21,11 @@ terminal = function(command, caption) {
   }))
 
   rownames(terminal_df) = NULL
+
+  if ( verbose && nrow(terminal_df) > 0 ) {
+    terminals = subset(terminal_df,select=c("handle","caption","running","busy"))
+    print(as.data.frame(terminals))
+  }
 
   # Find terminal_id for caption, if it exists, otherwise create new terminal
   if ( nrow(terminal_df) == 0 ) {
