@@ -39,6 +39,11 @@ Binding: sortfunctions
 Interactive: false
 
 Name: Notepad++
-Description: Open current Document in Notepad++
+Description: Opens current Document in Notepad++
 Binding: notepadplusplus
+Interactive: false
+
+Name: VScode
+Description: Opens current Document in VScode
+Binding: vscode
 Interactive: false

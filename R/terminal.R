@@ -44,7 +44,7 @@ terminal = function(command, caption, verbose=FALSE) {
   # Ensure command is executed
   command = paste0(command, "\r")
 
-  # Send command to terminal
+  # Send command to terminal ( terminalSend() runs asynchronously, so it may not be executed immediately )
   rstudioapi::terminalSend(terminal_id,command)
 
   # Activate terminal

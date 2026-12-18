@@ -2,10 +2,10 @@
 % Please edit documentation in R/notepadplusplus.R
 \name{notepadplusplus}
 \alias{notepadplusplus}
-\title{Open current document in Notepad++}
+\title{Opens current document in Notepad++}
 \usage{
 notepadplusplus()
 }
 \description{
-Open current document in Notepad++
+Opens current document in Notepad++
 }

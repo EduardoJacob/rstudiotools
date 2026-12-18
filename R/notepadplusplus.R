@@ -1,7 +1,7 @@
-#' Open current document in Notepad++
+#' Opens current document in Notepad++
 #'
 #' @description
-#' Open current document in Notepad++
+#' Opens current document in Notepad++
 #'
 #'
 #' @export

@@ -1,7 +1,7 @@
 Package: rstudiotools
 Type: Package
 Title: RStudio Addins and other functions which deal with rstudioapi Package
-Version: 2026.11.25
+Version: 2026.12.18
 Authors@R: c(
     person("Eduardo", "Jacob", , "eduardo.jorge.jacob@hotmail.com", role = c("aut", "cre"),
            comment = c(ORCID = "0009-0009-2103-852X"))
@@ -26,4 +26,4 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 URL: https://github.com/EduardoJacob/rstudiotools
 BugReports: https://github.com/EduardoJacob/rstudiotools/issues
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
